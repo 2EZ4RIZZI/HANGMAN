@@ -9,31 +9,227 @@
 <body>
     <div class="bg-glow"></div>
 
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <section class="menu-screen active" id="mainMenuScreen">
+        <div class="menu-shell">
+            <header class="menu-hero">
+                <div class="menu-hero-top">
+                    <h1 class="game-title menu-main-title">⚡ HANGMAN ⚡</h1>
+                    <span class="edition-pill">NEON ARCADE EDITION</span>
+                </div>
+                <p class="menu-subtitle">Guess words, trigger memes, beat high scores, and forge the Giant Stickman!</p>
+            </header>
+
+            <div class="menu-top-grid">
+                <!-- Player IGN & Stickman Customization Card -->
+                <div class="menu-card player-card">
+                    <div class="menu-card-header">
+                        <h2>🧑 PLAYER &amp; STICKMAN</h2>
+                        <span class="saved-pill" id="ignSavedBadge">Saved</span>
+                    </div>
+
+                    <div class="player-custom-layout">
+                        <div class="menu-stickman-preview">
+                            <div class="character-nameplate mini" id="menuPreviewNameplate">
+                                🧑 <span id="menuPreviewNameTag">StickHero</span>
+                            </div>
+                            <svg class="hangman-svg mini-preview theme-cyan" viewBox="0 0 200 220" id="menuPreviewSvg" aria-label="Stickman Preview">
+                                <line x1="20" y1="200" x2="160" y2="200" class="gallows base" />
+                                <line x1="50" y1="200" x2="50" y2="20" class="gallows pole" />
+                                <line x1="50" y1="20" x2="130" y2="20" class="gallows beam" />
+                                <line x1="50" y1="50" x2="80" y2="20" class="gallows support" />
+                                <line x1="130" y1="20" x2="130" y2="55" class="gallows rope" />
+                                <circle cx="130" cy="70" r="15" class="man-part visible" />
+                                <line x1="130" y1="85" x2="130" y2="135" class="man-part visible" />
+                                <line x1="130" y1="98" x2="105" y2="120" class="man-part visible" />
+                                <line x1="130" y1="98" x2="155" y2="120" class="man-part visible" />
+                                <line x1="130" y1="135" x2="105" y2="175" class="man-part visible" />
+                                <line x1="130" y1="135" x2="155" y2="175" class="man-part visible" />
+                            </svg>
+                        </div>
+
+                        <div class="player-form-col">
+                            <label class="field-label" for="ignInput">USERNAME / IGN</label>
+                            <div class="ign-input-row">
+                                <input type="text" id="ignInput" maxlength="18" placeholder="Enter your IGN..." autocomplete="off">
+                                <button type="button" class="btn btn-primary btn-sm" id="saveIgnBtn">Save</button>
+                            </div>
+                            <p class="field-hint">Your IGN appears on the Stickman being hanged and on High Score records.</p>
+
+                            <label class="field-label" style="margin-top: 10px;">STICKMAN NEON STYLE</label>
+                            <div class="theme-swatches" id="themeSwatches">
+                                <button type="button" class="theme-swatch active" data-theme="cyan" title="Neon Cyan" style="--swatch:#00d2ff;"></button>
+                                <button type="button" class="theme-swatch" data-theme="gold" title="Cyber Gold" style="--swatch:#ffbe0b;"></button>
+                                <button type="button" class="theme-swatch" data-theme="crimson" title="Crimson Rage" style="--swatch:#ff3366;"></button>
+                                <button type="button" class="theme-swatch" data-theme="green" title="Toxic Green" style="--swatch:#00f59b;"></button>
+                                <button type="button" class="theme-swatch" data-theme="purple" title="Cosmic Purple" style="--swatch:#c77dff;"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High Score & Records Card -->
+                <div class="menu-card highscore-card">
+                    <div class="menu-card-header">
+                        <h2>🏆 HIGH SCORE RECORD</h2>
+                        <span class="record-mode-pill" id="menuHighScoreModePill">CLASSIC</span>
+                    </div>
+
+                    <div class="highscore-hero">
+                        <div class="highscore-number" id="menuHighScoreValue">0</div>
+                        <div class="highscore-holder">
+                            Record by <strong id="menuHighScoreHolder">StickHero</strong>
+                        </div>
+                        <div class="highscore-submeta" id="menuHighScoreMeta">Play a round to set your first record!</div>
+                    </div>
+
+                    <div class="records-mini-grid">
+                        <div class="mini-stat-box">
+                            <span class="mini-stat-label">CLASSIC BEST ROUND</span>
+                            <span class="mini-stat-val" id="menuClassicBestRound">Round 1</span>
+                        </div>
+                        <div class="mini-stat-box">
+                            <span class="mini-stat-label">ADVENTURE STICKMAN</span>
+                            <span class="mini-stat-val" id="menuAdventurePercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Mode Selection Cards -->
+            <div class="mode-cards-grid">
+                <div class="mode-card classic-mode-card">
+                    <div class="mode-card-badge">ENDLESS CHALLENGE</div>
+                    <h3>🔥 CLASSIC MODE</h3>
+                    <p>Endless rounds with combo multipliers, escalating word difficulty, mystery power-ups, meme punishments, and Boss Rounds every 5th round!</p>
+
+                    <div class="mode-option-row">
+                        <label for="menuCategorySelect">Starting Category:</label>
+                        <select id="menuCategorySelect">
+                            <option value="Random">🎲 Random (All)</option>
+                            <option value="Animals">🦁 Animals</option>
+                            <option value="Food">🍕 Food</option>
+                            <option value="Sports">⚽ Sports</option>
+                            <option value="Technology">💻 Technology</option>
+                            <option value="Programming">💻 Programming</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-block" id="startClassicBtn">▶ PLAY CLASSIC MODE</button>
+                </div>
+
+                <div class="mode-card adventure-mode-card">
+                    <div class="mode-card-badge adventure">STAGE PROGRESSION</div>
+                    <h3>🗺️ ADVENTURE MODE</h3>
+                    <p>Conquer 10 progressively harder stages! Each cleared stage reveals a new piece of a Giant Neon Stickman illustration.</p>
+
+                    <div class="adventure-menu-progress">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="menuAdventureBar" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-caption" id="menuAdventureText">0 / 10 Stages Completed</span>
+                    </div>
+
+                    <div class="mode-btn-pair">
+                        <button type="button" class="btn btn-gold" id="quickContinueAdventureBtn">▶ CONTINUE STAGE 1</button>
+                        <button type="button" class="btn btn-secondary" id="openAdventureBtn">🗺️ STAGE MAP</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Utilities Bar -->
+            <div class="menu-footer-bar">
+                <button type="button" class="btn btn-meme-studio" id="openMediaManagerBtn">
+                    🎬 CUSTOM MEME STUDIO <span class="count-pill" id="menuMediaCountBadge">0 Custom</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="menuMuteBtn">🔊 Sound: ON</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADVENTURE HUB SCREEN ==================== -->
+    <section class="adventure-screen" id="adventureHubScreen">
+        <div class="adventure-shell">
+            <header class="adventure-header">
+                <button type="button" class="btn btn-secondary btn-sm" id="advBackToMenuBtn">← Main Menu</button>
+                <div class="adventure-title-group">
+                    <h2>🗺️ ADVENTURE MODE</h2>
+                    <p>Complete stages to assemble your Giant Stickman masterpiece!</p>
+                </div>
+                <div class="adventure-header-right">
+                    <div class="stat-card highlight">
+                        <span class="stat-label">ADVENTURE SCORE</span>
+                        <span class="stat-value" id="advHubScore">0</span>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-sm" id="resetAdventureBtn" title="Reset Adventure Progress">↺ Reset</button>
+                </div>
+            </header>
+
+            <div class="adventure-progress-banner">
+                <div class="adv-progress-info">
+                    <span id="advProgressText">0 / 10 Stages Completed (0% Stickman Built)</span>
+                    <button type="button" class="btn btn-gold btn-sm" id="advContinueBtn">▶ Continue Stage 1</button>
+                </div>
+                <div class="progress-track large">
+                    <div class="progress-fill" id="advProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="adventure-main-grid">
+                <div class="giant-stickman-panel">
+                    <h3>🦾 GIANT STICKMAN BLUEPRINT</h3>
+                    <p class="blueprint-hint">Glowing parts are unlocked; dashed outlines await completion!</p>
+                    <svg class="giant-stickman-svg" viewBox="0 0 320 380" id="adventureStickmanSvg" aria-label="Giant Adventure Stickman"></svg>
+                </div>
+
+                <div class="stages-panel">
+                    <h3>📍 SELECT STAGE</h3>
+                    <div class="stages-grid" id="adventureStagesGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ACTIVE GAMEPLAY SCREEN ==================== -->
     <div class="game-container" id="gameContainer">
         <header class="game-header">
             <div class="title-section">
-                <h1 class="game-title">⚡ HANGMAN ⚡</h1>
-                <div class="boss-badge" id="bossBadge">👹 BOSS ROUND!</div>
+                <button type="button" class="btn btn-secondary btn-xs" id="backToMenuBtn" title="Return to Main Menu">🏠 Menu</button>
+                <div class="title-stack">
+                    <div class="title-top-row">
+                        <h1 class="game-title">⚡ HANGMAN ⚡</h1>
+                        <span class="mode-pill" id="modeBadge">CLASSIC</span>
+                        <div class="boss-badge" id="bossBadge">👹 BOSS ROUND!</div>
+                    </div>
+                </div>
             </div>
 
-            <div class="stats-bar">
-                <div class="stat-card">
-                    <span class="stat-label">ROUND</span>
-                    <span class="stat-value" id="roundDisplay">1</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">SCORE</span>
-                    <span class="stat-value" id="scoreDisplay">0</span>
-                </div>
-                <div class="stat-card highlight">
-                    <span class="stat-label">HIGH SCORE</span>
-                    <span class="stat-value" id="highScoreDisplay">0</span>
+            <div class="header-right-tools">
+                <button type="button" class="icon-tool-btn" id="inGameMediaBtn" title="Custom Meme Media Studio">🎬</button>
+                <button type="button" class="icon-tool-btn" id="inGameMuteBtn" title="Toggle Sound">🔊</button>
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <span class="stat-label" id="roundLabel">ROUND</span>
+                        <span class="stat-value" id="roundDisplay">1</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">SCORE</span>
+                        <span class="stat-value" id="scoreDisplay">0</span>
+                    </div>
+                    <div class="stat-card highlight">
+                        <span class="stat-label">HIGH SCORE</span>
+                        <span class="stat-value" id="highScoreDisplay">0</span>
+                    </div>
                 </div>
             </div>
         </header>
 
+        <div class="new-record-banner" id="inGameRecordBanner">
+            🏆 NEW HIGH SCORE RECORD! Keep going, <span id="recordBannerIgn">StickHero</span>!
+        </div>
+
         <div class="status-panel">
-            <div class="category-selector-box">
+            <div class="category-selector-box" id="categorySelectorBox">
                 <label for="categorySelect">CATEGORY:</label>
                 <select id="categorySelect">
                     <option value="Random">🎲 Random (All)</option>
@@ -43,6 +239,11 @@
                     <option value="Technology">💻 Technology</option>
                     <option value="Programming">💻 Programming</option>
                 </select>
+            </div>
+
+            <div class="adventure-stage-banner" id="adventureStageBanner" style="display: none;">
+                <span class="stage-banner-title" id="stageBannerTitle">Stage 1: The Awakening</span>
+                <span class="stage-banner-reward" id="stageBannerReward">Reward: Neon Pedestal</span>
             </div>
 
             <div class="combo-box" id="comboBox">
@@ -70,7 +271,12 @@
                     </div>
                 </div>
 
-                <svg class="hangman-svg" viewBox="0 0 200 220" id="hangmanSvg" aria-label="Hangman Figure">
+                <!-- Character IGN Nameplate above the Stickman -->
+                <div class="character-nameplate" id="characterNameplate">
+                    🧑 <span id="characterIgnDisplay">StickHero</span>
+                </div>
+
+                <svg class="hangman-svg theme-cyan" viewBox="0 0 200 220" id="hangmanSvg" aria-label="Hangman Figure">
                     <line x1="20" y1="200" x2="160" y2="200" class="gallows base" />
                     <line x1="50" y1="200" x2="50" y2="20" class="gallows pole" />
                     <line x1="50" y1="20" x2="130" y2="20" class="gallows beam" />
@@ -84,15 +290,17 @@
                     <line x1="130" y1="135" x2="105" y2="175" class="man-part" id="part-left-leg" />
                     <line x1="130" y1="135" x2="155" y2="175" class="man-part" id="part-right-leg" />
                 </svg>
+
+                <div class="stickman-status-caption" id="stickmanCaption">Hang in there!</div>
             </div>
 
             <div class="word-section">
                 <div class="current-category-tag">
                     Category: <span id="activeCategoryName">Animals</span>
+                    <span class="difficulty-tag" id="difficultyTag">Normal</span>
                 </div>
 
-                <div class="word-blanks" id="wordBlanks">
-                </div>
+                <div class="word-blanks" id="wordBlanks"></div>
 
                 <div class="wrong-letters-container">
                     <span class="wrong-label">WRONG LETTERS:</span>
@@ -113,13 +321,24 @@
         </main>
 
         <section class="keyboard-section">
-            <div class="keyboard" id="keyboard">
-            </div>
+            <div class="keyboard" id="keyboard"></div>
         </section>
+    </div>
+
+    <!-- Non-blocking Floating Meme Popup for Correct Guesses -->
+    <div class="correct-meme-popup" id="correctMemePopup">
+        <div class="correct-popup-header">✅ NICE GUESS!</div>
+        <img id="correctPopupImg" alt="Correct guess meme" />
+        <video id="correctPopupVideo" playsinline></video>
+        <div class="correct-popup-label" id="correctPopupLabel">Custom Meme</div>
     </div>
 
     <div class="toast" id="toast"></div>
 
+    <!-- Hidden shared audio element for custom sound effects -->
+    <audio id="memeAudio" preload="auto"></audio>
+
+    <!-- ==================== MEME MEDIA MODAL ==================== -->
     <div class="modal-overlay" id="videoModal">
         <div class="modal-content video-card">
             <div class="modal-header">
@@ -128,54 +347,195 @@
             </div>
 
             <div class="video-wrapper">
-                <video id="memeVideo" playsinline preload="auto">
-                </video>
+                <video id="memeVideo" playsinline preload="auto"></video>
+                <img id="memeImage" alt="Custom Meme Visual" />
 
                 <div class="video-fallback" id="videoFallback">
                     <div class="fallback-icon" id="fallbackEmoji">🎬</div>
                     <div class="fallback-title" id="fallbackTitle">MEME TIME!</div>
-                    <p class="fallback-msg" id="fallbackMsg">Drop your meme MP4s into the videos folder to see custom clips play!</p>
+                    <p class="fallback-msg" id="fallbackMsg">Playing meme media...</p>
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button class="btn btn-secondary" id="skipVideoBtn">Skip (3s)</button>
+                <button class="btn btn-secondary" id="skipVideoBtn">Skip</button>
             </div>
         </div>
     </div>
 
+    <!-- ==================== CLASSIC WIN MODAL ==================== -->
     <div class="modal-overlay" id="winModal">
         <div class="modal-content result-card win-theme">
             <div class="result-icon">🎉</div>
             <h2 class="result-title" id="winTitle">ROUND CLEARED!</h2>
+            <div class="record-alert-pill" id="winRecordBanner" style="display: none;">🏆 NEW HIGH SCORE RECORD!</div>
             <p class="result-subtitle">Great job guessing the word:</p>
             <div class="revealed-word win" id="winWordDisplay">WORD</div>
             <div class="round-summary">
                 <p>Round Points: <span class="highlight-text" id="winRoundPoints">+0</span></p>
                 <p>Total Score: <span class="highlight-text" id="winTotalScore">0</span></p>
+                <p>High Score: <span class="highlight-text" id="winHighScore">0</span></p>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer modal-btn-row">
+                <button class="btn btn-secondary" id="winMenuBtn">🏠 Main Menu</button>
                 <button class="btn btn-primary" id="nextRoundBtn">NEXT ROUND ➔</button>
             </div>
         </div>
     </div>
 
+    <!-- ==================== ADVENTURE STAGE CLEAR MODAL ==================== -->
+    <div class="modal-overlay" id="adventureStageModal">
+        <div class="modal-content result-card win-theme wide-modal">
+            <div class="result-icon" id="advStageIcon">🦾</div>
+            <h2 class="result-title" id="advStageClearTitle">STAGE 1 CLEARED!</h2>
+            <div class="record-alert-pill" id="advRecordBanner" style="display: none;">🏆 NEW OVERALL HIGH SCORE!</div>
+            <p class="result-subtitle" id="advStageRewardSubtitle">Unlocked: Neon Pedestal &amp; Grid</p>
+
+            <div class="stage-clear-split">
+                <div class="stage-clear-svg-box">
+                    <svg class="giant-stickman-svg modal-size" viewBox="0 0 320 380" id="stageRewardStickmanSvg"></svg>
+                </div>
+                <div class="stage-clear-details">
+                    <div class="revealed-word win" id="advStageWordDisplay">WORD</div>
+                    <div class="round-summary vertical">
+                        <p>Stage Points: <span class="highlight-text" id="advStagePoints">+0</span></p>
+                        <p>Adventure Score: <span class="highlight-text" id="advTotalScore">0</span></p>
+                        <p>Stickman Progress: <span class="highlight-text" id="advProgressAfter">10%</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer modal-btn-row">
+                <button class="btn btn-secondary" id="advStageMenuBtn">🏠 Main Menu</button>
+                <button class="btn btn-secondary" id="advStageMapBtn">🗺️ Stage Map</button>
+                <button class="btn btn-primary" id="advNextStageBtn">NEXT STAGE ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADVENTURE GRAND COMPLETION MODAL ==================== -->
+    <div class="modal-overlay" id="adventureCompleteModal">
+        <div class="modal-content result-card victory-theme wide-modal">
+            <div class="result-icon">👑</div>
+            <h2 class="result-title">STICKMAN COMPLETED!</h2>
+            <p class="result-subtitle">Congratulations, <strong id="advCompleteIgn">StickHero</strong>! You conquered all 10 stages and assembled the entire Neon Stickman!</p>
+
+            <div class="final-stickman-showcase">
+                <svg class="giant-stickman-svg grand-size" viewBox="0 0 320 380" id="finalCompleteStickmanSvg"></svg>
+            </div>
+
+            <div class="round-summary">
+                <p>Final Adventure Score: <span class="highlight-text" id="advFinalTotalScore">0</span></p>
+                <p>High Score: <span class="highlight-text" id="advFinalHighScore">0</span></p>
+            </div>
+
+            <div class="modal-footer modal-btn-row">
+                <button class="btn btn-secondary" id="advCompleteMenuBtn">🏠 Main Menu</button>
+                <button class="btn btn-primary" id="advCompleteMapBtn">🗺️ Replay Stages</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GAME OVER MODAL ==================== -->
     <div class="modal-overlay" id="gameOverModal">
         <div class="modal-content result-card lose-theme">
             <div class="result-icon">💀</div>
-            <h2 class="result-title">GAME OVER</h2>
-            <p class="result-subtitle">The secret word was:</p>
+            <h2 class="result-title" id="gameOverTitle">GAME OVER</h2>
+            <div class="record-alert-pill" id="loseNewRecordBanner" style="display: none;">🏆 NEW HIGH SCORE ACHIEVED!</div>
+            <p class="result-subtitle"><span id="loseIgnText">StickHero</span> was hanged! The secret word was:</p>
             <div class="revealed-word lose" id="loseWordDisplay">WORD</div>
             <div class="round-summary">
-                <p>Final Score: <span class="highlight-text" id="finalScore">0</span></p>
-                <p>Rounds Survived: <span class="highlight-text" id="roundsSurvived">0</span></p>
+                <p>Current Score: <span class="highlight-text" id="finalScore">0</span></p>
+                <p>Previous High: <span class="highlight-text" id="losePrevHighScore">0</span></p>
+                <p>Best Record: <span class="highlight-text" id="loseHighScore">0</span></p>
+                <p id="roundsSurvivedWrap">Rounds Survived: <span class="highlight-text" id="roundsSurvived">0</span></p>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer modal-btn-row">
+                <button class="btn btn-secondary" id="gameOverMenuBtn">🏠 Main Menu</button>
+                <button class="btn btn-secondary" id="loseAdventureMapBtn" style="display: none;">🗺️ Stage Map</button>
                 <button class="btn btn-danger" id="playAgainBtn">PLAY AGAIN 🔄</button>
             </div>
         </div>
     </div>
 
+    <!-- ==================== CUSTOM MEME MEDIA MANAGER MODAL ==================== -->
+    <div class="modal-overlay" id="mediaManagerModal">
+        <div class="modal-content media-manager-card">
+            <div class="modal-header">
+                <h3>🎬 CUSTOM MEME MEDIA STUDIO</h3>
+                <button class="modal-close-btn" id="closeMediaManagerBtn">✕</button>
+            </div>
+
+            <div class="media-manager-body">
+                <!-- Upload Section -->
+                <div class="media-upload-box" id="mediaDropZone">
+                    <div class="upload-controls-top">
+                        <div class="upload-event-col">
+                            <label class="field-label" for="mediaUploadEventSelect">ASSIGN TO GAME EVENT</label>
+                            <select id="mediaUploadEventSelect" class="media-select-lg">
+                                <option value="wrong">❌ Wrong Guess</option>
+                                <option value="correct">✅ Correct Guess</option>
+                                <option value="win">🎉 Winning Celebration</option>
+                                <option value="lose">💀 Losing / Game Over</option>
+                                <option value="special">⚡ Special Events (Boss / Power-Up / Record)</option>
+                            </select>
+                        </div>
+
+                        <div class="upload-btn-col">
+                            <input type="file" id="mediaFileInput" multiple accept=".png,.jpg,.jpeg,.gif,.mp4,.webm,.mp3,.wav,.ogg,image/png,image/jpeg,image/gif,video/mp4,video/webm,audio/mpeg,audio/wav,audio/ogg" hidden>
+                            <button type="button" class="btn btn-primary" id="mediaSelectFilesBtn">➕ Upload Meme Files</button>
+                        </div>
+                    </div>
+                    <p class="upload-formats-hint">
+                        Supported: Images (PNG, JPG, JPEG, GIF up to 5MB) • Videos (MP4, WebM up to 25MB) • Audio (MP3, WAV, OGG up to 10MB). Drag &amp; drop files here!
+                    </p>
+                    <div class="media-upload-feedback" id="mediaUploadFeedback"></div>
+                </div>
+
+                <!-- Playback Preferences -->
+                <div class="media-prefs-bar">
+                    <div class="pref-group">
+                        <label for="mediaPlaybackMode">Playback Priority:</label>
+                        <select id="mediaPlaybackMode" class="media-mini-select">
+                            <option value="custom_first">Custom First (Built-in Fallback)</option>
+                            <option value="mix">Mix Custom + Built-in</option>
+                            <option value="builtin_only">Built-in Memes Only</option>
+                        </select>
+                    </div>
+
+                    <label class="pref-checkbox">
+                        <input type="checkbox" id="useBuiltInMemesToggle" checked>
+                        Keep Built-in Meme Videos
+                    </label>
+
+                    <label class="pref-checkbox">
+                        <input type="checkbox" id="mediaMuteToggle">
+                        Mute All
+                    </label>
+
+                    <div class="pref-group">
+                        <label for="mediaVolumeSlider">Vol:</label>
+                        <input type="range" id="mediaVolumeSlider" min="0" max="100" value="85">
+                    </div>
+                </div>
+
+                <!-- Uploaded Media List -->
+                <div class="media-list-header">
+                    <span>YOUR UPLOADED MEMES &amp; SOUNDS</span>
+                    <small>Tip: Upload an image/video + sound effect to the same event (or pair them directly) to combine them!</small>
+                </div>
+                <div class="media-items-list" id="mediaItemsList"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="doneMediaManagerBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="media.js"></script>
+    <script src="adventure.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
